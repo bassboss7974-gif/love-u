@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ข้อความกำลังใจ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffd6e7, #f8b8d3, #ffe3ef);
+  font-family: 'Mali', cursive;
+  position: relative;
+}
+
+#screen {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.message {
+  position: absolute;
+  max-width: 90vw;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  font-weight: 500;
+  color: #b83270;
+  text-shadow: 0 2px 8px #ffffffaa;
+  opacity: 0;
+  animation: pop 3.8s ease-in-out forwards;
+  pointer-events: none;
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: translateY(25px) scale(.65) rotate(-5deg);
+    filter: blur(8px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1.08) rotate(0);
+    filter: blur(0);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-35px) scale(.85) rotate(3deg);
+    filter: blur(5px);
+  }
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  color: #ffffffa8;
+  animation: float linear forwards;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+<div id="screen"></div>
+
+<script>
+const messages = [
+  "ค่อย ๆ เติบโตในแบบของตัวเอง",
+  "วันนี้ก็เก่งมากแล้วนะ",
+  "ไม่จำเป็นต้องสมบูรณ์แบบ",
+  "เชื่อมั่นในตัวเองเข้าไว้",
+  "ทุกอย่างมีเวลาของมัน",
+  "อย่าลืมยิ้มให้ตัวเอง",
+  "ความพยายามไม่เคยสูญเปล่า",
+  "เหนื่อยได้ แต่พักแล้วไปต่อ",
+  "เธอมีคุณค่าเสมอ",
+  "พรุ่งนี้ยังมีโอกาสใหม่",
+  "ทำวันนี้ให้ดีที่สุดก็พอ",
+  "อย่าเปรียบเทียบตัวเองกับใคร",
+  "ทุกก้าวเล็ก ๆ มีความหมาย",
+  "ภูมิใจในตัวเองบ้างนะ",
+  "ขอให้วันนี้เป็นวันที่ดี",
+  "เชื่อในเส้นทางของตัวเอง",
+  "เริ่มต้นใหม่ได้เสมอ",
+  "อย่าหยุดพัฒนาตัวเอง",
+  "ความสุขเล็ก ๆ ก็มีความหมาย",
+  "เก่งขึ้นอีกนิดในทุกวัน"
+];
+
+const screen = document.getElementById("screen");
+let index = 0;
+
+function createMessage() {
+  const el = document.createElement("div");
+  el.className = "message";
+  el.textContent = messages[index];
+  index = (index + 1) % messages.length;
+
+  screen.appendChild(el);
+
+  // วัดขนาดข้อความจริงก่อนสุ่มตำแหน่ง
+  const width = el.offsetWidth;
+  const height = el.offsetHeight;
+
+  const maxX = Math.max(0, window.innerWidth - width - 8);
+  const maxY = Math.max(0, window.innerHeight - height - 8);
+
+  el.style.left = (4 + Math.random() * maxX) + "px";
+  el.style.top = (4 + Math.random() * maxY) + "px";
+
+  const colors = ["#b83270", "#a94478", "#c05288", "#91466f"];
+  el.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+  setTimeout(() => el.remove(), 4000);
+}
+
+createMessage();
+setInterval(createMessage, 300);
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "♥";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (10 + Math.random() * 13) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 650);
+</script>
+</body>
+</html>
